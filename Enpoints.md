@@ -1,14 +1,24 @@
 ## /
 ### GET
 Returns
-```json
-{ x-epi }
+```yaml
+[
+    x-epi 
+]
 ```
 ## /x-epi
 ### GET
 Returns
-```json
-{ files, schedules, playlists, config, status, info }
+```yaml
+[
+    files, 
+    schedules, 
+    playlists, 
+    config, 
+    status, 
+    info
+]
+```
 ## /x-epi/files
 ### GET
 Returns a list of the audio files currently on the machine
