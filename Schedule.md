@@ -1,0 +1,52 @@
+# /x-epi/schedules/{scheduleId}
+## GET
+Returns the details of a particular schedule
+
+**URI Parameters:** scheduleId: required(string - pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$)
+
+### HTTP Status Code: 200
+
+Returned when the schedule exists
+
+**Body:** application/json
+```yaml
+{
+    "created": string - iso date and time the resource was created,
+    "description": string -  user entered description,
+    "label": string - a human readable title,
+    "locked": boolean - true if the file is locked because it is playing or queued to play,
+    "type": "schedule",
+    "uid": string - the unique id of the resource,
+    "files":    
+    [
+        { 
+            "uid": string - the unique identifier for the audio resource to play,
+            "times_to_play": integer - the number of times to play the audio resource. -1 = keep playing,
+            "cron": string - when to play the audio resource in Cron format
+        },...
+     ],
+    "playlists": 
+    [
+        { 
+            "uid": string - the unique identifier for the playlist to play,
+            "times_to_play": integer - the number of times to play the playlist. -1 = keep playing,
+            "cron": string - when to play the playlist in Cron format,
+            "shuffle": boolean true to shuffle the playlist
+        },...
+     ]
+}
+```
+### HTTP Status Code: 404
+Returned when the schedule does not exist
+
+**Body:** application/json
+```yaml
+{
+    "code": 404,
+    "error": "Not Found"
+}
+```
+
+### PUT
+todo
+
