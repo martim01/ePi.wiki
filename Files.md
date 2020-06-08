@@ -1,7 +1,8 @@
-# GET
+# x-epi/files
+## GET
 Returns a list of the audio resources currently on the machine
 
-## HTTP Status Code: 200
+### HTTP Status Code: 200
 
 **Body:** application/json
 ```yaml
@@ -12,7 +13,7 @@ Returns a list of the audio resources currently on the machine
     },
 ]
 ```
-# POST
+## POST
 Uploads one audio resource to the machine
 
 **Body:** multipart/form-data
@@ -20,7 +21,7 @@ Uploads one audio resource to the machine
 * description - string - a user entered description of the audio resource
 * file - file - the file containing the audio
 
-## HTTP Status Code: 201
+### HTTP Status Code: 201
 
 The audio resource has been uploaded successfully
 
@@ -50,7 +51,7 @@ The audio resource has been uploaded successfully
     }             
 }
 ```
-## HTTP Status Code: 400
+### HTTP Status Code: 400
 
 The data sent to the endpoint was incorrect ins some way
 
@@ -61,7 +62,7 @@ The data sent to the endpoint was incorrect ins some way
     "reason": [ an array of strings giving the reasons for the failure ]
 }
 ```
-## HTTP Status Code: 409
+### HTTP Status Code: 409
 
 An audio resource already exists on the server with the given label or the server could not create a unique id
 
