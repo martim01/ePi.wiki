@@ -1,4 +1,4 @@
-# x-epi/files
+# /x-epi/files
 ## GET
 Returns a list of the audio resources currently on the machine
 
