@@ -1,0 +1,42 @@
+# /x-epi/playlists/{playlistId}
+## GET
+Returns the details of a particular playlist
+
+**URI Parameters:** playlistId: required(string - pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$)
+
+### HTTP Status Code: 200
+
+Returned when the playlist exists
+
+**Body:** application/json
+```yaml
+{
+    "created": string - iso date and time the resource was created,
+    "description": string -  user entered description,
+    "label": string - a human readable title,
+    "locked": boolean - true if the file is locked because it is playing or queued to play,
+    "type": "playlist",
+    "uid": string - the unique id of the resource,
+    "files":    
+    [
+        { 
+            "uid": string - the unique identifier for the audio resource to play,
+            "times_to_play": integer - the number of times to play the audio resource. -1 = keep playing,
+        },...
+     ]
+}
+```
+### HTTP Status Code: 404
+
+Returned when the playlist does not exist
+
+**Body:** application/json
+```yaml
+{
+    "code": 404,
+    "error": "Not Found"
+}
+```
+
+### PUT
+todo
