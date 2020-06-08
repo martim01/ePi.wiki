@@ -1,0 +1,44 @@
+# /x-epi/files/{fileid}
+## GET
+Returns the details of a particular audio resource
+
+**URI Parameters** fileId: required(string - pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$)
+
+### HTTP Status Code: 200 
+
+Returned when the audio resource exists
+
+**Body:** application/json
+```yaml
+{
+    "channels": integer - the number of audio channels,
+    "created": string - iso date and time the resource was created,
+    "description": string -  user entered description,
+    "format": 
+    {
+        "subtype": string - the number of bits/sample and whether the sample is an int/float etc,
+        "type": string - the type of audio file (wav, mp3, flac etc)
+    },
+    "label": string - a human readable title,
+    "length": integer - length of the audio file in milliseconds,
+    "locked": boolean - true if the file is locked because it is playing or queued to play,
+    "path": string - the path to where the file lives on the Pi,
+    "samplerate": integer - the sample rate of the audio file in Hz,
+    "type": string - the resource type (either sndfile or mp3),
+    "uid": string - the unique id of the resource,
+    "valid": boolean - true if the file associated with the resource is valid audio
+}
+```
+### HTTP Status Code: 404
+Returned when the audio resource does not exist
+
+**Body:** application/json
+```yaml
+{
+    "code": 404,
+    "error": "Not Found"
+}
+```
+
+## PUT
+Updates the resource (todo)
