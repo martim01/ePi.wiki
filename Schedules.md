@@ -1,4 +1,4 @@
-# x-epi/schedules
+# /x-epi/schedules
 ## GET
 Returns a list of the schedules currently on the machine
 
