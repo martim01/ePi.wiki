@@ -73,3 +73,16 @@ An audio resource already exists on the server with the given label or the serve
     "reason": [ an array of strings giving the reasons for the failure ]
 }
 ```
+### HTTP Status Code: 423
+Returned when the system has been locked using the Status API endpoint
+
+**Body:** application/json
+```yaml
+{
+    "result": false,
+    "reason": 
+    [
+        "the system is locked"
+    ]
+}
+```
