@@ -10,3 +10,4 @@ The API has the following endpoints.
 * [/x-epi/config](https://github.com/martim01/ePi/wiki/config)
 * [/x-epi/info](https://github.com/martim01/ePi/wiki/info)
 * [/x-epi/power](https://github.com/martim01/ePi/wiki/power)
+* [/x-epi/update](https://github.com/martim01/ePi/wiki/update)
