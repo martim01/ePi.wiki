@@ -63,3 +63,47 @@ Returned when the system has been locked using the Status API endpoint
 }
 ```
 
+## DELETE
+Deletes the resource
+
+**URI Parameters** scheduleId: required(string - pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$)
+
+### HTTP Status Code: 200 
+Returned if the resource is deleted
+
+**Body:** application/json
+```yaml
+{
+    "result": true
+}
+```
+### HTTP Status Code: 404
+Returned when the resource cannot be found
+
+**Body:** application/json
+```yaml
+{
+    "result": false,
+    "reason": 
+    [
+        string - reason for failure
+    ]
+}
+```
+
+### HTTP Status Code: 423
+Returned when 
+* the system has been locked using the Status API endpoint
+* the resource has been locked as it is playing
+* the resource has been locked as it is part of a playlist or schedule
+
+**Body:** application/json
+```yaml
+{
+    "result": false,
+    "reason": 
+    [
+        string - reason for failure,
+    ]
+}
+```
