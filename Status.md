@@ -9,13 +9,15 @@ Returns the current playing status of the machine
 If no resource is being played
 ```yaml
 {
-    "player": "Stopped"
+    "player": "Stopped",
+    "locked": boolean - true if the system is locked
 }    
 ```
 If a resource is playing
 ```yaml
 {
     "player": "Running",
+    "locked": boolean - true if the system is locked,
     "resource": 
     {
          "type": string - one of "sndfile", "mp3file", "playlist", "schedule",
@@ -59,7 +61,14 @@ To stop the player
     "command": "stop"
 }
 ````
-
+To lock/unlock the player. When locked all POST and PUT requests will return a 423 (locked) response code
+```yaml
+{
+    "command": "lock"
+    "lock": boolean - true to lock, false to unlock
+    "password": string  - on locking any string, on unlocking the same string as that used to lock the system
+}
+````
 ### HTTP Response Code: 200
 Returned when the command has been successfully actioned
 
@@ -110,6 +119,19 @@ Returned if the player cannot be started.
     [
         string - a reason for the failure,
         ....
+    ]
+}
+```
+### HTTP Status Code: 423
+Returned when the system has been locked using the Status API endpoint and the PUT request is not attempting to change the lock.
+
+**Body:** application/json
+```yaml
+{
+    "result": false,
+    "reason": 
+    [
+        "the system is locked"
     ]
 }
 ```
