@@ -47,7 +47,7 @@ Returned when the schedule does not exist
 }
 ```
 
-### PUT
+### PATCH
 todo
 ### HTTP Status Code: 423
 Returned when the system has been locked using the Status API endpoint
