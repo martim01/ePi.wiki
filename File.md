@@ -42,8 +42,8 @@ Returned when the audio resource does not exist
 
 
 ## PATCH
-Updates the resource (todo)
-
+Updates the meta-data associated with the audio file
+_todo_
 
 ### HTTP Status Code: 423
 Returned when the system has been locked using the Status API endpoint
@@ -58,6 +58,25 @@ Returned when the system has been locked using the Status API endpoint
     ]
 }
 ```
+
+## PUT
+Replaces the audio file for this resource
+_todo_
+
+### HTTP Status Code: 423
+Returned when the system has been locked using the Status API endpoint
+
+**Body:** application/json
+```yaml
+{
+    "result": false,
+    "reason": 
+    [
+        "the system is locked"
+    ]
+}
+```
+
 
 ## DELETE
 Deletes the resource
