@@ -40,7 +40,7 @@ If a resource is playing
     }
 }    
 ```
-## PUT
+## PATCH
 Starts or stops the player
 
 **Body:** application/json
