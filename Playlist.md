@@ -38,8 +38,90 @@ Returned when the playlist does not exist
 }
 ```
 
-### PATCH
-todo
+### PUT
+Updates the playlist with the given {playlistId}
+
+**Body:** application/json
+```yaml
+{
+    "label": string - a human readable title of the playlist
+    "description": string - a description of the playlist
+    "files":    
+    [
+        { 
+            "uid": string - the unique identifier for the audio resource to play,
+            "times_to_play": integer - the number of times to play the audio resource. -1 = keep playing,
+        },...
+     ]
+}
+```
+### HTTP Status Code: 200
+
+The playlist has been updated successfully
+
+**Body:** application/json
+```yaml
+{
+    "result": boolean - true if this particular playlist was uploaded,
+}
+```
+### HTTP Status Code: 400
+
+The data sent to the endpoint was incorrect in some way
+
+**Body:** application/json
+```yaml
+{
+    "result": boolean - false, 
+    "reason": 
+    [ 
+        an array of strings giving the reasons for the failure 
+    ],
+    "data": 
+    { 
+        the json that was sent to the server 
+    }
+}
+```
+
+### HTTP Status Code: 404
+
+The playlist does not exist
+
+**Body:** application/json
+```yaml
+{
+    "result": boolean - false, 
+    "reason": 
+    [ 
+        an array of strings giving the reasons for the failure 
+    ],
+    "data": 
+    { 
+        the json that was sent to the server 
+    }
+}
+```
+
+### HTTP Status Code: 409
+
+A different playlist already exists on the server with the given label.
+
+**Body:** application/json
+```yaml
+{
+    "result": boolean - false, 
+    "reason": 
+    [ 
+        an array of strings giving the reasons for the failure 
+    ],
+    "data": 
+    { 
+        the json that was sent to the server 
+    }
+}
+```
+
 ### HTTP Status Code: 423
 Returned when the system has been locked using the Status API endpoint
 
