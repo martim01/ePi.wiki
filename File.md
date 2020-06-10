@@ -41,7 +41,7 @@ Returned when the audio resource does not exist
 ```
 
 
-## PUT
+## PATCH
 Updates the resource (todo)
 
 
