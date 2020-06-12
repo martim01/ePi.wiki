@@ -9,7 +9,7 @@ Returns the current version numbers of all ePi applications
 ```yaml
 {
     "server": string - in format Major.Minor.Patch,
-    "player3: string - in format Major.Minor.Patch,
+    "player3": string - in format Major.Minor.Patch,
     "player67":  string - in format Major.Minor.Patch
 }    
 ```
