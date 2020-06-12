@@ -12,3 +12,5 @@ The API has the following endpoints.
 * [/x-epi/power](https://github.com/martim01/ePi/wiki/power)
 * [/x-epi/update](https://github.com/martim01/ePi/wiki/update)
 * [/x-epi/outputs](https://github.com/martim01/ePi/wiki/outputs)
+
+There is also a read only [websocket](https://github.com/martim01/ePi/wiki/websocket) available at the root url.
