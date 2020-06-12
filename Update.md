@@ -8,9 +8,21 @@ Returns the current version numbers of all ePi applications
 
 ```yaml
 {
-    "server": string - in format Major.Minor.Patch,
-    "player3": string - in format Major.Minor.Patch,
-    "player67":  string - in format Major.Minor.Patch
+    "server": 
+    {
+        "version": string - in format Major.Minor.Patch.Build,
+        "date": string - date and time in ISO format of the last build
+    },
+    "player3":
+    {
+        "version": string - in format Major.Minor.Patch.Build,
+        "date": string - date and time in ISO format of the last build
+    },
+    "player67"::
+    {
+        "version": string - in format Major.Minor.Patch.Build,
+        "date": string - date and time in ISO format of the last build
+    }
 }    
 ```
 ## PUT
