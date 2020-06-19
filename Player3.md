@@ -54,10 +54,15 @@ If **-d** and **-v** are not passed to the application then **player3** expects 
   * **p** - playlist 
   * **s** - schedule
 * the uid of the resource
-* the number of times to play the resource
+* the number of times to play the resource. Note -1 means play forever
 * shuffle - either 
   * **0** - don't shuffle
   * **1** - shuffle
+
+_e.g._
+```
+player3 w 7bf495a7-2869-3977-9afbf4784ea4 -1 0
+```
 
 ## Usage
 The application is launched by **episerver** when it receives a **play** command via the [/x-epi/status](https://github.com/martim01/ePi/wiki/status) endpoint.
