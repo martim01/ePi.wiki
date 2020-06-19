@@ -119,6 +119,23 @@ Returned when
     "reason": 
     [
         string - reason for failure,
-    ]
+    ],
+    "details": (optional) shows the schedules and/or playlists the file is referenced by.
+    {
+        "playlists":
+        [
+            {
+                "label": string - label of playlist,
+                "uid": string - the unique identifier of the playlist
+            },...
+        ],
+        "schedules":
+                [
+            {
+                "label": string - label of schedule,
+                "uid": string - the unique identifier of the schedule
+            },...
+        ]
+    }
 }
 ```
