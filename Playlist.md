@@ -12,6 +12,7 @@ Returned when the playlist exists
 ```yaml
 {
     "created": string - iso date and time the resource was created,
+    "modified": string - iso date and time the resource was last modified,
     "description": string -  user entered description,
     "label": string - a human readable title,
     "locked": boolean - true if the file is locked because it is playing or queued to play,
@@ -63,6 +64,7 @@ The playlist has been updated successfully
 ```yaml
 {
     "result": boolean - true if this particular playlist was uploaded,
+
 }
 ```
 ### HTTP Status Code: 400
