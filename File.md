@@ -13,7 +13,8 @@ Returned when the audio resource exists
 {
     "channels": integer - the number of audio channels,
     "created": string - iso date and time the resource was created,
-    "modified": string - iso date and time the resource was last modified,
+    "modified": string - iso date and time the label/description of the resource was last modified,
+    "file_modified": string - iso date and time showing when the file was last modified,
     "description": string -  user entered description,
     "format": 
     {
