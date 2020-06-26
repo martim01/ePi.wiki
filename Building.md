@@ -1,6 +1,6 @@
 # Building an ePi server
 
-* Download and burn base Raspbian OS build
+* Download and burn base Raspbian-Lite OS build
 *  Clone and build the project
 *  Create new user **epi_service**
 ```
