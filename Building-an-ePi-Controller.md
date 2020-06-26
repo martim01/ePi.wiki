@@ -1,6 +1,6 @@
 # Building an ePi server
 
-* Download and burn base Raspbian OS build
+* Download and burn base Raspbian-Lite OS build
 * Clone and build the project
 * Install **xserver** and **xinit**
 ```
