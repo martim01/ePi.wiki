@@ -4,7 +4,7 @@
 * Clone and build the project
 * Install **xserver** and **xinit**
 ```
-sudo apt install xserver xinit
+sudo apt install xserver xinit x11-xserver-utils
 ```
 * Create the mount directory for USB driver
 ```
