@@ -3,10 +3,10 @@
 * Download and burn base Raspbian-Lite OS build
 * Change some default settings: ```sudo raspi-config```
    * Change the user password
-   * Change the *Boot Options* 
-      * Change desktop/Cli to *Console Autologin*
-   * Change the *Interfacing Options*
-      * Enable *SSH*
+   * Change the **Boot Options** 
+      * Change desktop/Cli to **Console Autologin**
+   * Change the **Interfacing Options**
+      * Enable **SSH**
 * Clone and build the projects **launcher** and **controller**
 * Install **xserver** and **xinit**
 ```
@@ -55,12 +55,4 @@ xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini
 * Edit *.bashrc* to launch *start.sh* on autologin ```nano .bashrc``` and add the following at the bottom
 ```
 {path_to_start.sh}/start.sh
-```
-
-
-
-
-Need to add sys_admin capabilities
-```
-sudo setcap cap_sys_admin+ep controller
 ```
