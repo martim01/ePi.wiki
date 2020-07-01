@@ -1,16 +1,63 @@
 # Building an ePi server
 
 * Download and burn base Raspbian-Lite OS build
-* Clone and build the project
+* Change some default settings: ```sudo raspi-config```
+   * Change the user password
+   * Change the *Boot Options* 
+      * Change desktop/Cli to *Console Autologin*
+   * Change the *Interfacing Options*
+      * Enable *SSH*
+* Clone and build the projects **launcher** and **controller**
 * Install **xserver** and **xinit**
 ```
 sudo apt install xserver xinit x11-xserver-utils
 ```
-* Create the mount directory for USB driver
+* Create an XOrg config file to stop screen blanking ```sudo nano /usr/share/X11/xorg.conf.d/10-monitor.conf```. Enter the following lines
+```
+Section "Monitor"
+Identifier "Monitor1"
+   Option "DPMS" "false"
+EndSection
+
+Section "ServerFlags"
+   Option "StandbyTime" "0"
+   Option "SuspendTime" "0"
+   Option "OffTime" "0"
+   Option "BlankTime" "0"
+EndSection
+```
+
+* Create the mount directory for USB drives
 ```
 sudo mkdir /mnt/share
 sudo chown pi /mnt/share
 ```
+
+* Create a config file for **launcher** to read ```nano launch.ini```. This should have the following form:
+```
+[layout]
+columns={number of controllers to show across the screen}
+rows={number of controllers to show down the screen}
+
+[{a controller name}]
+position={position of controller in screen}
+address={ip address of episerver to connect to}
+port={port of episerver api}
+
+[{another controller name}]...
+```
+
+* Create a startup script ```nano start.sh``` with the following content
+```
+xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini
+```
+* Make the startup script runnable ```chmod u+x start.sh```
+* Edit *.bashrc* to launch *start.sh* on autologin ```nano .bashrc``` and add the following at the bottom
+```
+{path_to_start.sh}/start.sh
+```
+
+
 
 
 Need to add sys_admin capabilities
