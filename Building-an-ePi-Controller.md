@@ -1,5 +1,3 @@
-# Building an ePi server
-
 * Download and burn base Raspbian-Lite OS build
 * Change some default settings: ```sudo raspi-config```
    * Change the user password
