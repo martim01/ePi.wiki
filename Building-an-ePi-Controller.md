@@ -6,9 +6,9 @@
    * Change the **Interfacing Options**
       * Enable **SSH**
 * Clone and build the projects **launcher** and **controller**
-* Install **xserver** and **xinit**
+* Install **xserver-utils** and **xinit**
 ```
-sudo apt install xserver xinit x11-xserver-utils
+sudo apt install xinit x11-xserver-utils
 ```
 * Create an XOrg config file to stop screen blanking ```sudo nano /usr/share/X11/xorg.conf.d/10-monitor.conf```. Enter the following lines
 ```
@@ -45,9 +45,14 @@ port={port of episerver api}
 [{another controller name}]...
 ```
 
+* Create a launch script ```nano launch.sh``` with the following content
+```
+{path_to_launcher}/launcher {path_to_config_file}/launch.ini
+```
+* Make the launch script runnable ```chmod u+x launch.sh```
 * Create a startup script ```nano start.sh``` with the following content
 ```
-xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini
+xinit {path_to_launch.sh}/launch.sh
 ```
 * Make the startup script runnable ```chmod u+x start.sh```
 * Edit *.bashrc* to launch *start.sh* on autologin ```nano .bashrc``` and add the following at the bottom
