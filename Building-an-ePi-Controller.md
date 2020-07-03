@@ -5,6 +5,10 @@
       * Change desktop/Cli to **Console Autologin**
    * Change the **Interfacing Options**
       * Enable **SSH**
+* Customise the boot up screen
+ * Open “/boot/cmdline.txt”. ```sudo nano /boot/cmdline.txt``` 
+   * Replace “console=tty1” with “console=tty3”
+   * Add at the end of the line ```quiet logo.nologo vt.global_cursor_default=0```
 * Clone and build the projects **launcher** and **controller**
 * Install **xserver-utils** and **xinit**
 ```
@@ -45,16 +49,11 @@ port={port of episerver api}
 [{another controller name}]...
 ```
 
-* Create a launch script ```nano launch.sh``` with the following content
+* Create a launch script ```nano start.sh``` with the following content
 ```
-{path_to_launcher}/launcher {path_to_config_file}/launch.ini
+xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini
 ```
-* Make the launch script runnable ```chmod u+x launch.sh```
-* Create a startup script ```nano start.sh``` with the following content
-```
-xinit {path_to_launch.sh}/launch.sh
-```
-* Make the startup script runnable ```chmod u+x start.sh```
+* Make the launch script runnable ```chmod u+x start.sh```
 * Edit *.bashrc* to launch *start.sh* on autologin ```nano .bashrc``` and add the following at the bottom
 ```
 {path_to_start.sh}/start.sh
