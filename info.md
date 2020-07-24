@@ -66,5 +66,9 @@ Returns system information about the machine
         },
         "uptime": integer - uptime of computer in seconds
     }
+    "temperature" :
+    {
+        "cpu": double - the temperature of the cpu in degrees C
+    }
 }
 ```
