@@ -13,6 +13,13 @@ If no resource is being played
     "locked": boolean - true if the system is locked
 }    
 ```
+If an error has occurred and a player has become orphaned (this could be caused by the episerver stopping whilst a player is running)
+```yaml
+{
+    "player": "Orphaned",
+    "locked": boolean - true if the system is locked
+}    
+
 If a resource is playing
 ```yaml
 {
@@ -34,7 +41,13 @@ If a resource is playing
             "path" : string - full path to the audio resource on the server
             "started_at" : string - iso date and time of when the audio resource started playing
             "time" : integer - the number of milliseconds the player is through the audio resource,
-            "uid" : string - the unique identifer of the audio resource
+            "uid" : string - the unique identifer of the audio resource,
+            "resampler" : bool - true if the sample rate converter is being used,
+            "samplerate" : only included if the sample rate converter is being used
+            {
+                "out" : integer  - the output sample rate,
+                "in" : integer - the file sample rate
+            }
         },
         "time" : string - the current time in ISO date/time format
     }
@@ -56,11 +69,17 @@ To start the player
 }
 ```
 To stop the player
-````yaml
+```yaml
 {
     "command": "stop"
 }
-````
+```
+To kill orphaned players
+```yaml
+{
+    "command" : "kill"
+}
+
 To lock/unlock the player. When locked all POST and PUT requests will return a 423 (locked) response code
 ```yaml
 {
