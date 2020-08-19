@@ -19,7 +19,7 @@ If an error has occurred and a player has become orphaned (this could be caused 
     "player": "Orphaned",
     "locked": boolean - true if the system is locked
 }    
-
+```
 If a resource is playing
 ```yaml
 {
