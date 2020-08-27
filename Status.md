@@ -79,7 +79,7 @@ To kill orphaned players
 {
     "command" : "kill"
 }
-
+```
 To lock/unlock the player. When locked all POST and PUT requests will return a 423 (locked) response code
 ```yaml
 {
@@ -87,7 +87,7 @@ To lock/unlock the player. When locked all POST and PUT requests will return a 4
     "lock": boolean - true to lock, false to unlock
     "password": string  - on locking any string, on unlocking the same string as that used to lock the system
 }
-````
+```
 ### HTTP Response Code: 200
 Returned when the command has been successfully actioned
 
