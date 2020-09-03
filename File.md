@@ -44,8 +44,15 @@ Returned when the audio resource does not exist
 
 
 ## PATCH
-Updates the meta-data associated with the audio file
-_todo_
+Updates the meta-data (label and description) associated with the audio file
+
+**Body:** application/json
+```yaml
+{
+    "label": string - optional the new label for the audio resource,
+    "description": string - optional new description for the audio resource
+}
+```
 
 ### HTTP Status Code: 423
 Returned when the system has been locked using the Status API endpoint
