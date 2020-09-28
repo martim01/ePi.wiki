@@ -38,6 +38,11 @@ Returns system information about the machine
             "total": integer - total number of inodes available on the disk,
         }
     },
+    "process",
+    {
+        "vm": double - the total amount of memory episerver is using,
+        "rs" - integer - the resident set. The amount of memory in RAM episerver is using
+    },
     "system":
     {
         "high":
