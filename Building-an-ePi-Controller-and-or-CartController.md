@@ -35,6 +35,7 @@ sudo mkdir /mnt/share
 sudo chown pi /mnt/share
 ```
 
+## For a controller
 * Create a config file for **launcher** to read ```nano launch.ini```. This should have the following form:
 ```
 [layout]
@@ -51,8 +52,24 @@ port={port of episerver api}
 
 * Create a launch script ```nano start.sh``` with the following content
 ```
-xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini
+xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini 0
 ```
+
+## For a cartcontroller
+* Create a config file for **launcher** to read ```nano launch.ini```. This should have the following form:
+```
+[cartcontroller]
+address={ip address of episerver to connect to}
+port={port of episerver api}
+```
+
+* Create a launch script ```nano start.sh``` with the following content
+```
+xinit {path_to_launcher}/launcher {path_to_config_file}/launch.ini 1
+```
+
+## For both
+
 * Make the launch script runnable ```chmod u+x start.sh```
 * Edit *.bashrc* to launch *start.sh* on autologin ```nano .bashrc``` and add the following at the bottom
 ```
